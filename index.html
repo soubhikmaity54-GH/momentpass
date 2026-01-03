@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Moment Pass ❤️</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <!-- LOGIN OVERLAY -->
+    <div id="loginOverlay">
+      <div class="login-card">
+        <h2>MomentPass 🔐</h2>
+        <p>Exclusive birthday access</p>
+
+        <input
+          type="text"
+          id="username"
+          placeholder="User ID"
+          autocomplete="username"
+        />
+        <input
+          type="password"
+          id="password"
+          placeholder="Password"
+          autocomplete="current-password"
+        />
+        <button onclick="login()">Enter</button>
+
+        <p id="loginError"></p>
+      </div>
+    </div>
+    <!-- 🔥 CRACKER LAYER (PERFECT PLACE) -->
+    <div class="cracker-layer"></div>
+
+    <!-- Confetti overlay -->
+    <div class="confetti-container"></div>
+
+    <!-- Background animation -->
+    <div class="party-bg">
+      <span>🎈</span>
+      <span>🎉</span>
+      <span>🎂</span>
+      <span>🎊</span>
+      <span>🥳</span>
+      <span>🎁</span>
+      <span>🥳</span>
+      <span>🎈</span>
+      <span>🍾</span>
+      <span>🪩</span>
+      <span>💥</span>
+      <span>👯‍♂️</span>
+      <span>🍫</span>
+    </div>
+
+    <!-- Background music -->
+    <audio id="bgMusic" loop preload="auto">
+      <source
+        src="happy-birthday-to-you-piano-version-13976.mp3"
+        type="audio/mpeg"
+      />
+    </audio>
+    <!-- Controls -->
+    <button class="music-btn" onclick="toggleMusic()">🔊</button>
+    <button class="share-btn" onclick="shareWhatsApp()">📤 Share</button>
+    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+    <!-- MAIN CARD -->
+    <div class="container-wrapper">
+      <div class="parallax-layer">
+        <div class="container">
+          <!-- HERO -->
+          <section class="hero">
+            <h1>Happy Birthday 🎂🎈</h1>
+            <h2>Soubhik</h2>
+            <p>Many many happy returns of the day</p>
+          </section>
+
+          <!-- CALENDAR -->
+          <section class="calendar">
+            <h3 id="monthYear"></h3>
+            <div class="days" id="calendarDays"></div>
+          </section>
+          <!-- ACCESS COUNTDOWN -->
+          <p
+            id="countdown"
+            style="
+              text-align: center;
+              margin-top: 10px;
+              opacity: 0.75;
+              font-size: 0.85rem;
+            "
+          ></p>
+
+          <!-- PHOTOS -->
+          <section class="photos">
+            <img src="IMG_20251227_081813.jpg" />
+
+            <img src="IMG_20251228_111927.jpg" />
+          </section>
+
+          <!-- MESSAGE -->
+          <section class="message">
+            <p>
+              On this special day, I wish you endless happiness, good health,
+              and success. May your life always be filled with laughter, love,
+              and unforgettable memories. Keep shining and enjoying every moment
+              — today is all about you.
+            </p>
+          </section>
+
+          <footer>Made with ❤️ just for you</footer>
+        </div>
+      </div>
+    </div>
+
+    <!-- JS -->
+    <script src="script.js"></script>
+    <!-- ADMIN RESET (HIDDEN) -->
+    <button onclick="adminReset()" style="display: none" id="adminBtn"></button>
+  </body>
+</html>
