@@ -522,3 +522,395 @@ footer {
   padding: 6px 14px;
   border-radius: 999px;
 }
+#signatureLine {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "SF Pro Text", Helvetica, Arial, sans-serif;
+}
+
+/* subtle fade-in like Apple */
+#signatureLine {
+  opacity: 0;
+  animation: fadeInSignature 1.6s ease forwards;
+  animation-delay: 0.4s;
+}
+
+@keyframes fadeInSignature {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+#signatureLine {
+  margin: 18px 0 22px;
+  text-align: center;
+  font-size: 0.9rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+#signatureLine span {
+  display: block;
+  margin-top: 6px;
+  letter-spacing: 0.18em;
+  opacity: 0.9;
+}
+#signatureLine {
+  position: relative;
+}
+
+#signatureLine::before {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.3);
+  margin: 0 auto 12px;
+}
+.signature {
+  margin-top: 18px;
+  padding-top: 10px;
+  text-align: center;
+
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  font-weight: 600;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.85);
+  opacity: 0.85;
+
+  position: relative;
+}
+
+/* Subtle divider line above */
+.signature::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  opacity: 0.6;
+}
+
+/* Soft glow on hover (desktop only) */
+@media (hover: hover) {
+  .signature:hover {
+    opacity: 1;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+    transition: all 0.3s ease;
+  }
+}
+
+/* Mobile refinement */
+@media (max-width: 480px) {
+  .signature {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+  }
+}
+/* =========================
+   SPECIAL MESSAGE (FINAL)
+   ========================= */
+#signatureLine {
+  margin: 20px auto 14px;
+  text-align: center;
+
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.9);
+  opacity: 0;
+
+  animation: fadeUp 1.4s ease forwards;
+  animation-delay: 0.4s;
+
+  position: relative;
+}
+
+/* Second line */
+#signatureLine span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Divider line */
+#signatureLine::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  #signatureLine {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+
+  #signatureLine span {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================
+   SPECIAL MESSAGE
+   ========================= */
+#signatureLine {
+  margin: 22px auto 10px;
+  text-align: center;
+
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.92);
+  opacity: 0;
+
+  animation: fadeUp 1.4s ease forwards;
+  animation-delay: 0.4s;
+
+  position: relative;
+}
+
+#signatureLine span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Divider line */
+#signatureLine::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.55),
+    transparent
+  );
+}
+
+/* =========================
+   DEVELOPER SIGNATURE
+   ========================= */
+#devSignature {
+  margin-top: 10px;
+  text-align: center;
+
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+
+  animation: fadeUp 1.4s ease forwards;
+  animation-delay: 0.9s; /* message ke baad appear ho */
+}
+
+#devSignature span {
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  #signatureLine {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+
+  #signatureLine span {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  #devSignature {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================
+   SPECIAL MESSAGE (PREMIUM FADE-UP)
+   ========================= */
+#signatureLine {
+  margin: 22px auto 10px;
+  text-align: center;
+
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  text-transform: uppercase;
+
+  color: rgba(255, 255, 255, 0.95);
+  opacity: 0;
+
+  animation: luxuryFadeUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 0.4s;
+
+  position: relative;
+  will-change: transform, opacity;
+}
+
+/* Second line */
+#signatureLine span {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Soft divider */
+#signatureLine::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 46px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.6),
+    transparent
+  );
+  opacity: 0.7;
+}
+
+/* =========================
+   DEVELOPER SIGNATURE (FADE-UP)
+   ========================= */
+#devSignature {
+  margin-top: 10px;
+  text-align: center;
+
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 500;
+
+  color: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+
+  animation: luxuryFadeUp 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: 1s; /* Message ke baad */
+  will-change: transform, opacity;
+}
+
+#devSignature span {
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* =========================
+   LUXURY FADE-UP ANIMATION
+   ========================= */
+@keyframes luxuryFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+/* =========================
+   MOBILE TUNING
+   ========================= */
+@media (max-width: 480px) {
+  #signatureLine {
+    font-size: 0.7rem;
+    letter-spacing: 0.14em;
+  }
+
+  #signatureLine span {
+    font-size: 0.66rem;
+    letter-spacing: 0.12em;
+  }
+
+  #devSignature {
+    font-size: 0.64rem;
+    letter-spacing: 0.14em;
+  }
+}

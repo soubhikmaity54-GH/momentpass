@@ -1,13 +1,26 @@
 /* =========================
    ENVIRONMENT MODE
    ========================= */
-const IS_DEV_MODE = false; // ❗ DEPLOY से पहले 반드시 false
+const IS_DEV_MODE = false; // ❗ DEPLOY से पहले false कर देना
+
 /* =========================
-   CONFIG – ONLY EDIT THIS
+   CONFIG – ONLY EDIT
    ========================= */
-const birthdayDate = 9; // Birthday day
-const birthdayMonth = 6; // July (0 = Jan)
+const birthdayDate = 11; // Day
+const birthdayMonth = 0; // Month (0 = Jan)
 const birthdayYear = 2026;
+
+// 🎂 SAME DATE FOR AUTH
+const BIRTHDAY_DATE = "2026-01-11";
+
+/* =========================
+   ANALYTICS HELPERS (GA4)
+   ========================= */
+function trackEvent(name, params = {}) {
+  if (typeof gtag === "function") {
+    gtag("event", name, params);
+  }
+}
 
 /* =========================
    CALENDAR GENERATION
@@ -35,12 +48,10 @@ const daysContainer = document.getElementById("calendarDays");
 const firstDay = new Date(birthdayYear, birthdayMonth, 1).getDay();
 const totalDays = new Date(birthdayYear, birthdayMonth + 1, 0).getDate();
 
-// Empty slots
 for (let i = 0; i < firstDay; i++) {
   daysContainer.innerHTML += `<div class="day"></div>`;
 }
 
-// Days
 for (let d = 1; d <= totalDays; d++) {
   daysContainer.innerHTML +=
     d === birthdayDate
@@ -52,8 +63,11 @@ for (let d = 1; d <= totalDays; d++) {
    WHATSAPP SHARE
    ========================= */
 function shareWhatsApp() {
-  const text = "🎉 Happy Birthday Soubhik! 🎂🎈\nCheck this out 💖";
+  const text = "🎉 Happy Birthday POCHA💦! 🎂🎈\nCheck this out 💖";
   const url = window.location.href;
+
+  trackEvent("whatsapp_share", { method: "whatsapp" });
+
   window.open(
     `https://wa.me/?text=${encodeURIComponent(text + " " + url)}`,
     "_blank"
@@ -82,7 +96,7 @@ if (photoContainer) {
 }
 
 /* =========================
-   MICRO PARALLAX (FIXED)
+   MICRO PARALLAX
    ========================= */
 document.addEventListener("mousemove", (e) => {
   const layer = document.querySelector(".parallax-layer");
@@ -93,56 +107,45 @@ document.addEventListener("mousemove", (e) => {
 
   layer.style.transform = `translate(${x}px, ${y}px)`;
 });
-/* =========================
-   MUSIC AUTO-START (FINAL FIX)
-   ========================= */
 
+/* =========================
+   MUSIC AUTO-START
+   ========================= */
 const music = document.getElementById("bgMusic");
 
-// Start music on ANY first interaction
 function startMusicOnce() {
-  music.play().catch(() => {
-    // silently fail (browser safety)
-  });
+  music.play().catch(() => {});
+  trackEvent("music_started");
 
   document.removeEventListener("click", startMusicOnce);
   document.removeEventListener("touchstart", startMusicOnce);
   document.removeEventListener("scroll", startMusicOnce);
 }
 
-// Multiple interaction listeners = instant feel
 document.addEventListener("click", startMusicOnce);
 document.addEventListener("touchstart", startMusicOnce);
 document.addEventListener("scroll", startMusicOnce);
 
-/* Toggle button */
 function toggleMusic() {
   if (music.paused) {
     music.play();
+    trackEvent("music_started");
   } else {
     music.pause();
   }
 }
+
 /* =========================
-   MOMENTPASS AUTH SYSTEM (FIXED)
+   MOMENTPASS AUTH SYSTEM
    ========================= */
+const AUTH_ID = "ARNAB";
+const AUTH_PASS = "11/01";
 
-// 🔐 SET BY YOU (ONLY ONCE)
-const AUTH_ID = "soubhik";
-const AUTH_PASS = "123";
+const MAX_LOGIN_ATTEMPTS = 6;
+const MAX_DEVICES = 6;
 
-// 🎂 Birthday date (YYYY-MM-DD)
-const BIRTHDAY_DATE = "2026-01-03";
-
-// ⏱ Rules
-const MAX_LOGIN_ATTEMPTS = 1;
-const MAX_DEVICES = 1;
-const SESSION_DURATION = 24 * 60 * 60 * 1000; // 24 hours
-
-// Helpers
 const today = new Date().toLocaleDateString("en-CA");
 
-// Storage
 let data = JSON.parse(localStorage.getItem("momentpass")) || {
   attempts: 0,
   devices: [],
@@ -150,35 +153,27 @@ let data = JSON.parse(localStorage.getItem("momentpass")) || {
   locked: false,
 };
 
-// Device fingerprint (basic)
 const deviceId = navigator.userAgent;
 
 /* =========================
-   AUTO LOGOUT AFTER 24H
-   ========================= */
-if (data.sessionStart && Date.now() - data.sessionStart > SESSION_DURATION) {
-  data.sessionStart = null;
-  data.locked = true;
-  localStorage.setItem("momentpass", JSON.stringify(data));
-}
-
-/* =========================
-   LOGIN FUNCTION (FINAL)
+   LOGIN FUNCTION
    ========================= */
 function login() {
   const u = document.getElementById("username").value.trim();
   const p = document.getElementById("password").value.trim();
   const err = document.getElementById("loginError");
 
-  // ❌ Not birthday → block
+  // ❌ Not birthday
   if (today !== BIRTHDAY_DATE) {
     err.innerText = "Session ended. Please log in again 🔐";
+    trackEvent("access_expired", { reason: "not_birthday" });
     return;
   }
 
   // ❌ Locked
   if (data.locked) {
     err.innerText = "Access expired ❌";
+    trackEvent("access_expired", { reason: "locked" });
     return;
   }
 
@@ -187,25 +182,28 @@ function login() {
     data.attempts++;
     err.innerText = "Wrong credentials ❌";
     localStorage.setItem("momentpass", JSON.stringify(data));
+    trackEvent("wrong_credentials");
     return;
   }
 
-  // ✅ Device check
+  // ❌ Device limit
   if (!data.devices.includes(deviceId)) {
     if (data.devices.length >= MAX_DEVICES) {
       err.innerText = "Device limit reached ❌";
+      trackEvent("device_limit_reached");
       return;
     }
     data.devices.push(deviceId);
   }
 
-  // ✅ SUCCESS LOGIN
+  // ✅ SUCCESS
   data.sessionStart = Date.now();
   data.locked = false;
-
   localStorage.setItem("momentpass", JSON.stringify(data));
 
   document.getElementById("loginOverlay").style.display = "none";
+
+  trackEvent("login_success");
 }
 
 /* =========================
@@ -216,110 +214,44 @@ if (data.sessionStart && !data.locked) {
 }
 
 /* =========================
-   LOGOUT (SAFE)
+   LOGOUT
    ========================= */
 function logout() {
-  data.locked = true;
-  localStorage.setItem("momentpass", JSON.stringify(data));
-
-  const countdownEl = document.getElementById("countdown");
-  if (countdownEl) countdownEl.innerText = "";
-
-  location.reload();
-}
-/* =========================
-   ADMIN RESET (SECRET)
-   ========================= */
-
-const ADMIN_KEY = "reset-2026"; // tumhara secret
-
-function adminReset() {
-  if (!IS_DEV_MODE) {
-    alert("Action disabled ❌");
-    return;
-  }
-
-  const key = prompt("Enter admin reset key:");
-
-  if (key === ADMIN_KEY) {
-    localStorage.removeItem("momentpass");
-    alert("Access reset successful ✅");
-    location.reload();
-  } else {
-    alert("Invalid admin key ❌");
-  }
-}
-/* =========================
-   ACCESS COUNTDOWN
-   ========================= */
-
-const countdownEl = document.getElementById("countdown");
-
-function updateCountdown() {
-  if (!data.sessionStart || !countdownEl) return;
-
-  const left = SESSION_DURATION - (Date.now() - data.sessionStart);
-
-  if (left <= 0) {
-    countdownEl.innerText = "Access expired ⛔";
-    return;
-  }
-
-  const h = Math.floor(left / 3600000);
-  const m = Math.floor((left % 3600000) / 60000);
-
-  countdownEl.innerText = `Access ends in ${h}h ${m}m`;
-}
-
-/* 🔹 RUN ONCE IMMEDIATELY */
-updateCountdown();
-
-/* 🔹 THEN UPDATE CONTINUOUSLY */
-setInterval(updateCountdown, 1000);
-/* =========================
-   MANUAL LOGOUT BUTTON
-   ========================= */
-function logout() {
+  // Only end session, DO NOT permanently lock
   data.sessionStart = null;
   data.locked = false;
+
   localStorage.setItem("momentpass", JSON.stringify(data));
   location.reload();
 }
-/* ======================
-   LIVE CRACKER BLAST (SAFE)
-   ====================== */
 
+/* ======================
+   LIVE CRACKER BLAST
+   ====================== */
 const crackerLayer = document.querySelector(".cracker-layer");
 
 function launchCracker() {
   if (!crackerLayer) return;
 
+  trackEvent("cracker_blast");
+
   for (let i = 0; i < 3; i++) {
     const c = document.createElement("span");
     c.className = "cracker";
-
     c.style.left = Math.random() * 100 + "vw";
     c.style.top = Math.random() * 60 + "vh";
     c.style.background = `hsl(${Math.random() * 360}, 90%, 65%)`;
-
     crackerLayer.appendChild(c);
-
     setTimeout(() => c.remove(), 3000);
   }
 }
 
-/* 🔥 Trigger crackers few times */
-setTimeout(launchCracker, 1200);
-setTimeout(launchCracker, 3200);
-setTimeout(launchCracker, 5200);
 /* =========================
-   ADMIN ONE-CLICK BYPASS (DEV ONLY)
+   ADMIN ONE-CLICK BYPASS (DEV)
    ========================= */
-
 if (IS_DEV_MODE) {
   document.addEventListener("keydown", (e) => {
     const isMac = navigator.platform.toUpperCase().includes("MAC");
-
     if (
       (isMac && e.metaKey && e.shiftKey && e.key.toLowerCase() === "m") ||
       (!isMac && e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "m")
@@ -346,8 +278,6 @@ function adminBypass() {
   const overlay = document.getElementById("loginOverlay");
   if (overlay) overlay.style.display = "none";
 
-  const music = document.getElementById("bgMusic");
   if (music && music.paused) music.play();
-
   console.log("🟢 DEV ADMIN BYPASS ACTIVE");
 }
